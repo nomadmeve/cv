@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="utf-8">
+      <title>Contact Me</title>
+   </head>
+   <body>
+      <h1>My Contact Details</h1>
+      <p>My Fictional Address</p>
+      <p>0770777777</p>
+      <p>myemail@gmail.com</p>
+      <hr>
+      <form class="" action="balkhimy@naver.com" method="post" onsubmit="sendEmail(event)">
+         <label>Your Name:</label>
+         <input type="text" name="name" id="userName" value="" required><br>
+         <label>Your Email:</label>
+         <input type="email" name="email" id="userEmail" value="" required><br>
+         <label>Your Message:</label><br>
+         <textarea name="message" id="userMessage" rows="10" cols="30" required></textarea><br>
+         <input type="submit" name="submit" value="Send Email"><br>
+      </form>
+
+      <script>
+         function sendEmail(event) {
+            event.preventDefault(); // 폼 기본 제출 방지
+            
+            // 폼 데이터 가져오기
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const message = document.getElementById('userMessage').value;
+            
+            // 이메일 제목과 내용 구성
+            const subject = `Message from ${name}`;
+            const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+            
+            // mailto 링크 생성
+            const mailtoLink = `mailto:balkhimy@naver.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // 이메일 클라이언트 열기
+            window.location.href = mailtoLink;
+         }
+      </script>
+   </body>
+</html>
